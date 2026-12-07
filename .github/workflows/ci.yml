@@ -17,9 +17,9 @@ concurrency:
 
 jobs:
   rust:
-    # Namespace runner profile `ci` (cache volume on). Cargo's cache lives in
-    # the profile's cache volume through nscloud-cache-action.
-    runs-on: namespace-profile-ci
+    # Avrea runner (4 vCPU, 16 GB). Cargo's cache lives in the Actions cache,
+    # which Avrea keeps next to its runners; only main saves it.
+    runs-on: avrea-ubuntu-24.04-4-vcpu
     timeout-minutes: 30
     env:
       CARGO_TERM_COLOR: always
@@ -31,10 +31,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - name: Cargo cache (Namespace cache volume)
-        uses: namespacelabs/nscloud-cache-action@v1
+      - name: Cargo cache (Actions cache, saved from main only)
+        uses: Swatinem/rust-cache@v2
         with:
-          cache: rust
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
