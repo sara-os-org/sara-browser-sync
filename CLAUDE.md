@@ -27,9 +27,13 @@ PRs need no docs.
 - **GitHub release** (people who install with `install.sh`): the "Release" button writes the
   notes from the titles of the PRs merged since the last tag (`--generate-notes`). Write each PR
   title as one plain line about what changed for someone running the server.
-- **sara-os.com/releases/sara-sync-server/** (SaraOS users): written in saraos when it promotes
-  the `sara-sync-server` package to stable, in `website/releases/<lang>/sara-sync-server.html`
-  (four languages), from the user-visible PRs merged here between the tags. No CHANGELOG here.
+- **sara-os.com/releases/sara-sync-server/** (SaraOS users): saraos's "릴리스" button writes
+  `website/releases/<lang>/sara-sync-server.html` when it promotes the package to stable, from
+  release-note fragments. So a user-visible PR here comes with a saraos PR (the docs PR above, or
+  one of its own) that adds a fragment `website/releases/pending/<feature>.txt` with
+  `package: sara-sync-server`, `version: <the release that has it, e.g. 0.3.3>` and one line in
+  en/ko/ja/zh; format in saraos `website/releases/pending/README.md`. Merge it once that version
+  is released to SaraOS, like the docs. No CHANGELOG here.
 - A release that can't be undone, such as a database schema change (0.2.0's schema can't be
   opened by 0.1.0), says so in its notes.
 
