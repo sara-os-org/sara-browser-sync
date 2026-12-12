@@ -37,6 +37,20 @@ PRs need no docs.
 - A release that can't be undone, such as a database schema change (0.2.0's schema can't be
   opened by 0.1.0), says so in its notes.
 
+## Privacy policy and terms
+
+sync.sara-os.com runs this server, so the operator's privacy policy and terms on sara-os.com
+(saraos `website/legal/<lang>/{privacy,terms}.html`) cover what it stores. Most PRs don't touch
+them. A PR that changes what the server receives or stores (new account fields, logs, metadata),
+how long it keeps it, who hosts it, or a promise the policy makes (end-to-end encryption, the
+password never reaching the server, deleting an account and its backups) comes with a saraos PR
+that updates the policy, following the rule in saraos's `CLAUDE.md`
+("개인정보를 다루는 방식이 바뀌면 약관·방침도 같은 PR에서 고친다").
+
+**Always tell the user before and after changing the policy or terms** (owner decided
+2026-12-12): before, what will change and why; after, the PR link and the changed sentences.
+Don't edit those files before telling the user.
+
 ## Checks
 
 ```sh
