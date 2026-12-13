@@ -27,7 +27,8 @@ cur=$(read_version)
 valid "$cur" || err "cannot read [workspace.package] version from Cargo.toml: '$cur'"
 
 # Released versions, from the remote (the source of truth for what exists).
-mapfile -t tags < <(git ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/v||' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V)
+remote_tags=$(git ls-remote --tags --refs origin 'v*') || err "Could not read remote tags"
+mapfile -t tags < <(printf '%s\n' "$remote_tags" | sed -nE 's|.*refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$|\1|p' | sort -V)
 last=
 if [ ${#tags[@]} -gt 0 ]; then last=${tags[-1]}; fi
 released() { printf '%s\n' "${tags[@]}" | grep -qxF "$1"; }
@@ -63,12 +64,7 @@ if [ "$new" != "$cur" ]; then
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git commit -q -m "chore(release): v$new" -m "Version $cur -> $new by the Release button." Cargo.toml Cargo.lock
   if [ -z "${RELEASE_DRY_RUN:-}" ]; then
-    # If main moved meanwhile, put the commit on top (it only touches version lines).
-    for i in 1 2 3; do
-      git push -q origin HEAD:main && break
-      [ "$i" = 3 ] && err "could not push the version commit to main"
-      git pull -q --rebase origin main
-    done
+    git push -q origin HEAD:main || err "main moved or push failed. Restart from main."
   fi
   echo "Cargo.toml: $cur -> $new"
 fi
